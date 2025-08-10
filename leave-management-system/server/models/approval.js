@@ -1,0 +1,48 @@
+module.exports=(sequelize,DataTypes)=>
+{
+  const Approval=sequelize.define('Approval',
+  {
+  status:
+  {
+    type:DataTypes.ENUM('approved','rejected'),
+    allowNull:false
+  },
+  decisionDate:
+  {
+    type:DataTypes.DATE,
+    defaultValue:DataTypes.NOW
+  },
+  remarks:
+  {
+    type:DataTypes.TEXT
+  },
+  employeeId:
+  {
+    type:DataTypes.INTEGER,
+    allowNull:false,
+    references:{
+      model:'Users',
+      key:'id'
+    }
+  },
+  managerId:
+  {
+    type:DataTypes.INTEGER,
+    allowNull:false,
+    references:{
+    model:'Users',
+    key:'id'
+    }
+  },
+  leaveRequestId:
+  {
+    type:DataTypes.INTEGER,
+    allowNull:false,
+    references:{
+      model:'LeaveRequests',
+      key:'id'
+    }
+  }
+});
+return Approval;
+};
